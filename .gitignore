@@ -30,7 +30,7 @@ dlvenv/
 # Raw Datasets & Large Training Files
 data/
 datasets/
-Artifacts/
+# Artifacts/
 *.csv
 *.zip
 *.tar.gz
