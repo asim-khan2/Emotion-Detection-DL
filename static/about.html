@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About – Moodlens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+<header class="wrap top"><a class="brand" href="/">Moodlens</a><nav><a href="/">Try it</a><a href="/docs">API</a></nav></header>
+<main class="wrap page">
+  <h1>How Moodlens reads a sentence</h1>
+  <p>Moodlens classifies short English text into one of six emotions: sadness, joy, love, anger, fear and surprise. It also shows how likely each of the six is.</p>
+  <h2>What happens when you press Analyze</h2>
+  <ol>
+    <li>Your text is lowercased and stripped of punctuation.</li>
+    <li>Each word becomes a number using a saved vocabulary, and the sequence is padded to 50 tokens.</li>
+    <li>A bidirectional GRU network reads the sequence forwards and backwards and outputs six probabilities.</li>
+    <li>The highest one is shown as the result, with the full breakdown below it.</li>
+  </ol>
+  <h2>Limits</h2>
+  <p>The model works best on single sentences with clear emotional wording. Sarcasm, slang, other languages and text longer than 50 words may give weak or wrong results. When the top score is below 50%, treat the answer as a best guess.</p>
+  <h2>For developers</h2>
+  <p>Send <code>POST /predict</code> with <code>{"text": "..."}</code>. Interactive docs are at <a href="/docs">/docs</a>.</p>
+</main>
+</body>
+</html>

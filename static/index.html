@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodlens – Read the feeling in any sentence</title>
+<meta name="description" content="Type a sentence and a BiGRU model tells you which of six emotions it carries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+
+<header class="wrap top">
+  <a class="brand" href="/">Moodlens</a>
+  <nav>
+    <span class="status" id="status" role="status"><i></i><span>Checking server…</span></span>
+    <a href="/about">About</a>
+    <a href="/docs">API</a>
+  </nav>
+</header>
+
+<main class="wrap hero">
+  <section class="left">
+    <h1>Type a sentence.<br>See the feeling inside it.</h1>
+    <p class="lede">A neural network reads your words and scores six emotions. Try your own text or start from an example.</p>
+
+    <form id="form" autocomplete="off">
+      <label class="sr" for="text">Text to analyze</label>
+      <textarea id="text" maxlength="2000" rows="4" placeholder="I can't believe they remembered my birthday…"></textarea>
+      <div class="row">
+        <span class="count" id="count">0 / 2000</span>
+        <button id="go" type="submit" disabled><span>Analyze</span></button>
+      </div>
+      <p class="error" id="error" role="alert" hidden></p>
+    </form>
+
+    <div class="chips" id="chips" aria-label="Examples"></div>
+    <p class="hint">Tip: press Ctrl/⌘ + Enter to analyze.</p>
+  </section>
+
+  <section class="right" aria-live="polite">
+    <div class="orb" id="orb">
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <circle class="track" cx="110" cy="110" r="96"/>
+        <circle class="ring" id="ring" cx="110" cy="110" r="96"/>
+      </svg>
+      <span class="emoji" id="emoji">💭</span>
+    </div>
+    <h2 id="name">Waiting for words</h2>
+    <p class="sub" id="sub">Your result appears here.</p>
+    <div class="bars" id="bars"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">Predictions come from a BiGRU model and can be wrong. They describe the text, not the person.</footer>
+<script src="/static/script.js"></script>
+</body>
+</html>
